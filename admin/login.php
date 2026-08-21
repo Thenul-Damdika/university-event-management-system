@@ -4,8 +4,8 @@ session_start();
 
 require "../config/database.php";
 
-$error = "";
 
+$error = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -21,7 +21,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $password === ""
     ) {
 
-        $error = "Please enter email and password.";
+        $error =
+            "Please enter email and password.";
 
     } else {
 
@@ -69,8 +70,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             $error =
                 "Invalid email or password.";
-
         }
+
+        $stmt->close();
     }
 }
 
@@ -89,7 +91,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Organizer Login</title>
+    <title>Organizer Login | University Events</title>
 
     <link
         rel="stylesheet"
@@ -100,58 +102,98 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <body>
 
-<div class="login-box">
 
-    <h1>Organizer Login</h1>
-
-    <br>
-
-    <?php if ($error): ?>
-
-        <p style="color:red;">
-            <?php
-            echo htmlspecialchars($error);
-            ?>
-        </p>
-
-        <br>
-
-    <?php endif; ?>
+<div class="login-page">
 
 
-    <form
-        method="POST"
-        class="form"
-    >
+    <div class="login-box">
 
-        <label>Email</label>
 
-        <input
-            type="email"
-            name="email"
-            required
+        <h1>
+            Organizer Login
+        </h1>
+
+
+        <?php if ($error): ?>
+
+            <div class="error-message">
+
+                <?php
+                echo htmlspecialchars($error);
+                ?>
+
+            </div>
+
+        <?php endif; ?>
+
+
+        <form
+            method="POST"
+            class="form"
         >
 
 
-        <label>Password</label>
-
-        <input
-            type="password"
-            name="password"
-            required
-        >
+            <label for="email">
+                Email Address
+            </label>
 
 
-        <button
-            type="submit"
-            class="btn"
-        >
-            Login
-        </button>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
 
-    </form>
+
+            <label for="password">
+                Password
+            </label>
+
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                Login
+            </button>
+
+
+        </form>
+
+        <div class="auth-footer">
+
+<p>
+    Don't have an admin account?
+</p>
+
+<a href="signup.php">
+    Create Admin Account
+</a>
+
+<div class="back-home">
+    <a href="../index.php">
+        ← Back to Home
+    </a>
+</div>
 
 </div>
+
+
+    </div>
+
+</div>
+
 
 </body>
 

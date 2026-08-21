@@ -1,13 +1,14 @@
-</div>
+</main>
 
 <footer>
 
     <p>
-        University Event Management System
-        &copy; 2026
+        &copy; 2026 University Event Management System
     </p>
 
 </footer>
+
+<script src="js/script.js"></script>
 
 </body>
 

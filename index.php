@@ -18,116 +18,80 @@ include "includes/header.php";
 
 <section class="hero">
 
-    <h1>
-        Discover University Events
-    </h1>
+    <h1>Discover University Events</h1>
 
     <p>
         Find academic, sports and entertainment
         events and reserve your place.
     </p>
 
-    <a
-        href="events.php"
-        class="btn"
-    >
+    <a href="events.php" class="btn">
         Explore Events
     </a>
 
 </section>
 
 
-<h2>Upcoming Events</h2>
+<section class="upcoming-events">
 
+    <h2>Upcoming Events</h2>
 
-<div class="grid">
+    <div class="grid">
 
-<?php
+        <?php while ($event = $result->fetch_assoc()): ?>
 
-while ($event = $result->fetch_assoc()):
+            <div class="card">
 
-?>
+                <img
+                    src="images/<?php echo htmlspecialchars($event['poster']); ?>"
+                    alt="<?php echo htmlspecialchars($event['event_name']); ?>"
+                    onerror="this.style.display='none'"
+                >
 
-<div class="card">
+                <h3>
+                    <?php echo htmlspecialchars($event['event_name']); ?>
+                </h3>
 
-    <img
-        src="images/<?php echo htmlspecialchars($event['poster']); ?>"
-        alt="Event Poster"
-        onerror="this.style.display='none'"
-    >
+                <p>
+                    <b>Category:</b>
+                    <?php echo htmlspecialchars($event['category']); ?>
+                </p>
 
-    <h3>
-        <?php
-        echo htmlspecialchars(
-            $event['event_name']
-        );
-        ?>
-    </h3>
+                <p>
+                    <b>Organizer:</b>
+                    <?php echo htmlspecialchars($event['organizer']); ?>
+                </p>
 
-    <p>
-        <b>Category:</b>
+                <p>
+                    <b>Date:</b>
+                    <?php echo htmlspecialchars($event['event_date']); ?>
+                </p>
 
-        <?php
-        echo htmlspecialchars(
-            $event['category']
-        );
-        ?>
-    </p>
+                <p>
+                    <b>Venue:</b>
+                    <?php echo htmlspecialchars($event['venue']); ?>
+                </p>
 
-    <p>
-        <b>Organizer:</b>
+                <p>
+                    <b>Ticket:</b>
+                    Rs.
+                    <?php echo number_format($event['ticket_fee'], 2); ?>
+                </p>
 
-        <?php
-        echo htmlspecialchars(
-            $event['organizer']
-        );
-        ?>
-    </p>
+                <a
+                    class="btn"
+                    href="event-details.php?id=<?php echo $event['id']; ?>"
+                >
+                    View Details
+                </a>
 
-    <p>
-        <b>Date:</b>
+            </div>
 
-        <?php
-        echo htmlspecialchars(
-            $event['event_date']
-        );
-        ?>
-    </p>
+        <?php endwhile; ?>
 
-    <p>
-        <b>Venue:</b>
+    </div>
 
-        <?php
-        echo htmlspecialchars(
-            $event['venue']
-        );
-        ?>
-    </p>
-
-    <p>
-        <b>Ticket:</b>
-
-        Rs.
-        <?php
-        echo number_format(
-            $event['ticket_fee'],
-            2
-        );
-        ?>
-    </p>
-
-    <a
-        class="btn"
-        href="event-details.php?id=<?php echo $event['id']; ?>"
-    >
-        View Details
-    </a>
-
-</div>
-
-<?php endwhile; ?>
-
-</div>
+</section>
 
 
 <?php
